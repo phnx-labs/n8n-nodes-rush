@@ -59,9 +59,9 @@ export function rushFailure(node: INode, error: unknown, itemIndex?: number): No
 		description =
 			"Check 'API Key' and 'Organization' in the Rush credential. A revoked or expired key needs a new one from the Developers page at cloud.getrush.ai.";
 	} else if (status === 404) {
-		message = 'Rush found no such session or organization';
+		message = sentence ?? 'Rush found nothing at this address';
 		description =
-			"Check the 'Session' value and the credential's 'Organization'. An API key reads only its own organization.";
+			"Check the 'Session' or 'Agent' value and the credential's 'Organization'. An API key reads only its own organization.";
 	} else if (status === 429) {
 		description = 'Rush limits each account to 1,800 requests a minute. Wait a minute and run it again.';
 	}
