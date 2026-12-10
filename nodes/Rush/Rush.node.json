@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-rush.rush",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Development", "Productivity"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/phnx-labs/n8n-nodes-rush#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/phnx-labs/n8n-nodes-rush#readme"
+			}
+		]
+	}
+}
