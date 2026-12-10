@@ -157,18 +157,25 @@ export class Rush implements INodeType {
 						const cancelSignal = this.getExecutionCancelSignal();
 						while (
 							!STOPPED_STATUSES.includes(session.status) &&
-							Date.now() + POLL_INTERVAL_MS <= deadline &&
+							Date.now() < deadline &&
 							!cancelSignal?.aborted
 						) {
-							await sleep(POLL_INTERVAL_MS);
-							session = (await rushApiRequest.call(
-								this,
-								'GET',
-								sessionPath(session.execution_id),
-								undefined,
-								undefined,
-								i,
-							)) as RushSession;
+							await sleep(Math.min(POLL_INTERVAL_MS, Math.max(deadline - Date.now(), 0)));
+							try {
+								session = (await rushApiRequest.call(
+									this,
+									'GET',
+									sessionPath(session.execution_id),
+									undefined,
+									undefined,
+									i,
+								)) as RushSession;
+							} catch (error) {
+								const failure = new NodeApiError(this.getNode(), error as JsonObject, { itemIndex: i });
+								failure.message = `Rush started session ${session.execution_id} but could not read it [Item ${i}]`;
+								failure.description = `${failure.description ?? ''} The session keeps running: read it with 'Get' or stop it with 'Cancel' using ID ${session.execution_id}.`.trim();
+								throw failure;
+							}
 						}
 					}
 					returnData.push({ json: shape(session), pairedItem: { item: i } });

@@ -39,7 +39,7 @@ With 'Simplify' on (the default), a session comes back as `execution_id`, `statu
 
 ### Rush Trigger node
 
-Checks your organization's sessions on the schedule you set and starts the workflow once for each session that ends with one of the chosen statuses ('Completed', 'Needs Review', 'Failed'). On activation it starts from the newest finished session, so it never replays old ones.
+Checks your organization's sessions on the schedule you set and starts the workflow once for each finished turn that ends with one of the chosen statuses ('Completed', 'Needs Review', 'Failed'). A session that gets a follow-up fires again when that turn finishes. The first time the workflow is activated it starts from the newest finished session, so old sessions are not replayed. It remembers the last finish it saw, so after the workflow was off it delivers what finished meanwhile. Each check reads the 100 newest sessions per status, so more than 100 finishes of one status between two checks would drop the oldest of them.
 
 ## Credentials
 
@@ -57,7 +57,7 @@ n8n checks the credential by listing your saved agents (`GET /o/{org}/agents`). 
 - **Hand a task to an agent and use its answer**: 'Run and Wait' with 'Agent' set to Claude Code and a 'Task' such as "Summarize yesterday's failed CI runs in acme/web". The answer is in `result`.
 - **Long work**: 'Start' returns at once. Read the session later with 'Get', or let a separate workflow start from the 'Rush Trigger' node when it finishes.
 - **Code changes**: name the repository and ask for a pull request in the 'Task'. The pull request's URL comes back in `pr_url`. Install the Rush GitHub App on the repository first, in **Settings → Connections** in the console.
-- **Follow-ups**: 'Send Message' continues a session with its computer and context. Read the answer with 'Get' once it finishes.
+- **Follow-ups**: 'Send Message' continues a session with its computer and context. The answer is the session's `result` once that turn finishes; a message sent while a turn is running waits in line, and until it runs 'Get' still shows the previous answer.
 - **AI agents in n8n**: the Rush node can be used as a tool by n8n's AI Agent node.
 
 A session costs money: compute by the second plus model tokens, read back in `total_cost_usd`. 'Get', 'Get Many', 'Cancel' and the trigger cost nothing.
