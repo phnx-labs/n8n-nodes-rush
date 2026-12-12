@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-rush",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n community node for Rush: run your agents in their own cloud computers, wait for their answers, and start workflows when sessions finish",
 	"license": "MIT",
 	"homepage": "https://github.com/phnx-labs/n8n-nodes-rush#readme",
